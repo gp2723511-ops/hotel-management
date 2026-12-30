@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+  <h2>🏨 Hotel Admin</h2>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#rooms">Room Management</a>
+  <a href="#bookings">Bookings</a>
+  <a href="#customers">Customers</a>
+</div>
+
+<main class="main">
+  <header>
+    <button onclick="toggleMenu()">☰</button>
+    <h2>Hotel Management</h2>
+    <span>Admin</span>
+  </header>
+
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Total Rooms</h3>
+        <h1 id="totalRooms">0</h1>
+      </div>
+      <div class="card">
+        <h3>Available Rooms</h3>
+        <h1 id="availableRooms">0</h1>
+      </div>
+      <div class="card">
+        <h3>Total Bookings</h3>
+        <h1 id="totalBookings">0</h1>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <h1 id="revenue">₹0</h1>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <h2>Room Management</h2>
+    <div class="form">
+      <input id="roomNo" placeholder="Room Number">
+      <select id="roomType">
+        <option value="Single">Single</option>
+        <option value="Double">Double</option>
+        <option value="Deluxe">Deluxe</option>
+        <option value="Suite">Suite</option>
+      </select>
+      <input id="roomPrice" type="number" placeholder="Price per night">
+      <button onclick="addRoom()">Add Room</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Room No</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="roomList"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="bookings">
+    <h2>Room Booking</h2>
+    <div class="form">
+      <input id="guestName" placeholder="Customer Name">
+      <input id="guestPhone" placeholder="Phone Number">
+      <select id="bookingRoom"></select>
+      <input id="checkIn" type="date">
+      <input id="checkOut" type="date">
+      <button onclick="addBooking()">Book Room</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Room</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Bill</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookingList"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f4f6fa;
+  color: #253047;
+}
+
+.sidebar {
+  width: 240px;
+  background: #172554;
+  color: white;
+  min-height: 100vh;
+  padding: 25px 15px;
+  position: fixed;
+}
+
+.sidebar h2 {
+  margin-bottom: 35px;
+  font-size: 21px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 7px;
+}
+
+.sidebar a:hover {
+  background: #2563eb;
+}
+
+.main {
+  margin-left: 240px;
+  padding: 25px;
+  width: calc(100% - 240px);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+header button {
+  display: none;
+}
+
+section {
+  margin-bottom: 35px;
+}
+
+section h2 {
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+
+.card h3 {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.card h1 {
+  margin-top: 15px;
+  color: #2563eb;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  min-width: 150px;
+  flex: 1;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+th {
+  background: #eaf0ff;
+}
+
+.delete {
+  background: #dc2626;
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+    z-index: 10;
+  }
+
+  .sidebar.show {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 12px;
+  }
+
+  header button {
+    display: block;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+
+  input, select, .form button {
+    width: 100%;
+  }
+}
